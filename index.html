@@ -825,14 +825,23 @@
   const SVA_API_URL = 'https://script.google.com/macros/s/AKfycbxb3qwbkrF3pFWzfgY2R1HG3lDVKsEnT-j1t5-vlIY4GJm6d3VLG9r2CjwFELLNwMo51A/exec';
 
   function apiCall(fn, ...args) {
+    const token = localStorage.getItem('sva_admin_token') || '';
     return fetch(SVA_API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ fn, args }),
+      body: JSON.stringify({ fn, args, token }),
     })
     .then(r => r.json())
     .then(j => {
-      if (j && j.__err) throw new Error(j.__err);
+      if (j && j.__err) {
+        if (j.__err === 'SESSION_EXPIRED' && ADMIN) {
+          ADMIN = null;
+          localStorage.removeItem('sva_admin_token');
+          toast('Session expired — please sign in again.', 4500);
+          goScreen('login');
+        }
+        throw new Error(j.__err);
+      }
       return j ? j.data : null;
     });
   }
@@ -1040,7 +1049,8 @@
         document.getElementById('loginEmail').value = ADMIN.email || '';
       } catch (e) {}
     }
-    if (rem && ADMIN && ADMIN.email) {
+    const savedToken = localStorage.getItem('sva_admin_token') || '';
+    if (rem && savedToken && ADMIN && ADMIN.email) {
       const nav = getNav();
       SELECTED_BOARD = nav.board || 'CISCE';
       SELECTED_TERM = nav.term || 'SEM_1';
@@ -1055,25 +1065,30 @@
       if (nav.tab && nav.tab !== 'dashboard') {
         showTab(nav.tab);
       }
-    }
-
-    apiCall('getBootstrapData').then(data => {
-      BOOT = data;
-      if (data.school_name) {
-        document.getElementById('welcomeSchoolName').textContent = data.school_name;
-        document.getElementById('hdrSchoolName').textContent = data.school_name;
-      }
-      document.querySelectorAll('.js-session').forEach(el => el.textContent = data.academic_year);
-      document.getElementById('deadlineInput').value = data.deadline || '';
-      if (data.admin_notice) document.getElementById('noticeInput').value = data.admin_notice;
-      populateAllClassDropdowns();
-      updateHeaderSub();
-      if (rem && ADMIN && ADMIN.email) {
+      apiCall('getBootstrapData').then(data => {
+        BOOT = data;
+        if (data.school_name) {
+          document.getElementById('welcomeSchoolName').textContent = data.school_name;
+          document.getElementById('hdrSchoolName').textContent = data.school_name;
+        }
+        document.querySelectorAll('.js-session').forEach(el => el.textContent = data.academic_year);
+        document.getElementById('deadlineInput').value = data.deadline || '';
+        if (data.admin_notice) document.getElementById('noticeInput').value = data.admin_notice;
+        populateAllClassDropdowns();
+        updateHeaderSub();
         loadDashboard();
         if (CURRENT_TAB === 'students') renderStudentsTable();
         if (CURRENT_TAB === 'subjects') loadSubjectsAdmin();
-      }
-    }).catch(e => toast('Backend connection error: ' + e.message, 6000));
+      }).catch(() => goScreen('login'));
+    } else {
+      apiCall('getPublicInfo').then(data => {
+        if (data.school_name) {
+          document.getElementById('welcomeSchoolName').textContent = data.school_name;
+          document.getElementById('hdrSchoolName').textContent = data.school_name;
+        }
+        document.querySelectorAll('.js-session').forEach(el => el.textContent = data.academic_year);
+      }).catch(() => {});
+    }
   }
 
   function doAdminLogin() {
@@ -1094,24 +1109,37 @@
       })
       .then(res => {
         if (res && res.error) return toast(res.error, 4500);
+        if (res.token) localStorage.setItem('sva_admin_token', res.token);
         ADMIN = (res && res.profile) ? res.profile : { email, name: 'Admin', role: 'ADMIN' };
         ADMIN.role = 'ADMIN';
         localStorage.setItem('sva_admin_profile', JSON.stringify(ADMIN));
         if (remember) {
           localStorage.setItem('sva_admin_remember', '1');
-          localStorage.setItem('sva_admin_pin', pin);
         } else {
           localStorage.removeItem('sva_admin_remember');
-          localStorage.removeItem('sva_admin_pin');
         }
-        toast('Welcome, ADMIN!');
-        goScreen('portal');
+        localStorage.removeItem('sva_admin_pin');
+        apiCall('getBootstrapData').then(data => {
+          BOOT = data;
+          if (data.school_name) {
+            document.getElementById('welcomeSchoolName').textContent = data.school_name;
+            document.getElementById('hdrSchoolName').textContent = data.school_name;
+          }
+          document.querySelectorAll('.js-session').forEach(el => el.textContent = data.academic_year);
+          document.getElementById('deadlineInput').value = data.deadline || '';
+          if (data.admin_notice) document.getElementById('noticeInput').value = data.admin_notice;
+          toast('Welcome, ADMIN!');
+          goScreen('portal');
+        }).catch(e => toast('Data load error: ' + e.message, 5000));
       })
       .catch(e => toast('Login error: ' + e.message, 5000));
   }
 
   function doLogout() {
-    ADMIN = null;
+    const tok = localStorage.getItem('sva_admin_token') || '';
+    if (tok) apiCall('logoutSession', tok).catch(() => {});
+    ADMIN = null; BOOT = null;
+    localStorage.removeItem('sva_admin_token');
     localStorage.removeItem('sva_admin_profile');
     localStorage.removeItem('sva_admin_remember');
     localStorage.removeItem('sva_admin_pin');
