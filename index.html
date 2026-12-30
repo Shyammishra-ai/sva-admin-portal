@@ -1,159 +1,255 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light" data-board="CISCE">
+<html lang="en" data-theme="dark" data-board="CISCE">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ST. VINCENT'S ACADEMY — ADMIN Monitoring Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ST. VINCENT'S ACADEMY — Admin Portal</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --gold-1: #f7d774;
+      --gold-2: #e5b842;
+      --gold-grad: linear-gradient(90deg, #f8e08e 0%, #eab949 50%, #d49d2a 100%);
+
+      /* LIGHT MODE — CISCE (Royal Blue) */
+      --bg: #eef2fb;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
+      --surface-alt: #f4f7fd;
       --text: #0f172a;
       --muted: #475569;
-      --border: #cbd5e1;
-      --primary: #1e3a8a;
-      --primary-grad: linear-gradient(135deg, #1e3a8a, #2563eb);
+      --border: #c7d4ea;
+      --primary: #1d4ed8;
+      --primary-grad: linear-gradient(120deg, #191d5e 0%, #1e3a8a 55%, #0e63b4 100%);
+      --hdr-grad: linear-gradient(120deg, #191d5e 0%, #1e3a8a 55%, #0e63b4 100%);
+      --hero-grad: linear-gradient(155deg, #1b1f63 0%, #1e3a8a 48%, #0c62b8 100%);
+      --chk-accent: #64748b; /* GREY checkboxes in light mode */
       --accent: #0f766e;
       --amber: #b45309;
-      --danger: #b91c1c;
+      --danger: #dc2626;
       --ok: #15803d;
       --ok-bg: #dcfce7;
       --pend-bg: #fef3c7;
       --over-bg: #fee2e2;
       --chip-bg: #eff6ff;
       --chip-border: #bfdbfe;
+      --glass-card: rgba(255, 255, 255, 0.16);
+      --glass-border: rgba(255, 255, 255, 0.34);
       --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
     }
+
+    /* TRUE BLACK DARK MODE — CISCE */
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-alt: #1b2742;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --border: #334155;
-      --primary: #3b82f6;
-      --primary-grad: linear-gradient(135deg, #1e293b, #1d4ed8);
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-alt: #121212;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: #262626;
+      --primary: #60a5fa;
+      --primary-grad: linear-gradient(120deg, #000000 0%, #0d1b3e 65%, #1e3a8a 100%);
+      --hdr-grad: linear-gradient(120deg, #000000 0%, #0d1b3e 65%, #1e3a8a 100%);
+      --hero-grad: linear-gradient(160deg, #000000 0%, #0f172a 55%, #1e3a8a 100%);
+      --chk-accent: #27272a; /* BLACK/CHARCOAL checkboxes in dark mode */
       --accent: #14b8a6;
       --amber: #f59e0b;
-      --danger: #ef4444;
-      --ok: #22c55e;
-      --ok-bg: rgba(22, 163, 74, 0.2);
-      --pend-bg: rgba(217, 119, 6, 0.2);
-      --over-bg: rgba(220, 38, 38, 0.22);
-      --chip-bg: #1e293b;
-      --chip-border: #3b82f6;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --danger: #f87171;
+      --ok: #4ade80;
+      --ok-bg: rgba(22, 163, 74, 0.22);
+      --pend-bg: rgba(217, 119, 6, 0.22);
+      --over-bg: rgba(220, 38, 38, 0.24);
+      --chip-bg: #111827;
+      --chip-border: #374151;
+      --glass-card: rgba(0, 0, 0, 0.55);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
     }
-    /* BOARD THEME: CBSE = OLIVE GREEN (CISCE = Royal Blue) */
+
+    /* LIGHT MODE — CBSE (Olive Green) */
     [data-board="CBSE"] {
-      --primary: #556b2f;
-      --primary-grad: linear-gradient(135deg, #3f4f22, #6b8e23);
-      --accent: #4d7c0f;
+      --bg: #eff4ea;
+      --surface: #ffffff;
+      --surface-alt: #f4f8ef;
+      --border: #c5d4b2;
+      --primary: #4d6b24;
+      --primary-grad: linear-gradient(120deg, #1e2e12 0%, #3e5b1f 55%, #5f7f2d 100%);
+      --hdr-grad: linear-gradient(120deg, #1e2e12 0%, #3e5b1f 55%, #5f7f2d 100%);
+      --hero-grad: linear-gradient(155deg, #1d2d12 0%, #3d5a1e 50%, #658630 100%);
+      --chk-accent: #64748b;
+      --accent: #3f6212;
       --chip-bg: #f1f5e6;
       --chip-border: #84a94c;
     }
+
+    /* TRUE BLACK DARK MODE — CBSE (Olive Green accents on Black) */
     [data-theme="dark"][data-board="CBSE"] {
-      --primary: #84a94c;
-      --primary-grad: linear-gradient(135deg, #1f2a14, #4d6b24);
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-alt: #11150e;
+      --text: #eef4e6;
+      --muted: #9ca3af;
+      --border: #2a3322;
+      --primary: #a3c95c;
+      --primary-grad: linear-gradient(120deg, #000000 0%, #16230e 65%, #3d5a1e 100%);
+      --hdr-grad: linear-gradient(120deg, #000000 0%, #16230e 65%, #3d5a1e 100%);
+      --hero-grad: linear-gradient(160deg, #000000 0%, #141f0d 55%, #3d5a1e 100%);
+      --chk-accent: #27272a;
       --accent: #84cc16;
-      --chip-bg: #1f2915;
-      --chip-border: #84a94c;
+      --chip-bg: #141b0f;
+      --chip-border: #4d6b24;
     }
 
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); transition: background .25s, color .25s; min-height: 100vh; }
     .hidden { display: none !important; }
 
-    /* LOGO / ANIMATED CREST GIFS */
-    .logo-big { width: 146px; height: 146px; object-fit: contain; background: transparent; margin: 0 auto 10px; display: block; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.28)); border-radius: 16px; }
-    .logo-top { width: 42px; height: 42px; object-fit: contain; background: transparent; flex-shrink: 0; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3)); }
-    .admin-badge { display: inline-flex; align-items: center; gap: 5px; background: #dc2626; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .8px; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; vertical-align: middle; }
-    .admin-badge.soft { background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.35); }
+    /* HERO LOGIN (EXACT MATCH TO REPORT CARD APK) */
+    .hero-screen {
+      min-height: 100vh; background: var(--hero-grad); position: relative; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px 18px 28px; color: #fff;
+    }
+    .ribbon-tl { position: absolute; top: 0; left: 0; width: 150px; height: 150px; pointer-events: none; }
+    .ribbon-br { position: absolute; bottom: 0; right: 0; width: 170px; height: 170px; pointer-events: none; }
+    .hero-top-bar { width: 100%; max-width: 420px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; z-index: 3; }
+    .board-switch-mini { display: inline-flex; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 3px; gap: 2px; }
+    .board-switch-mini button { background: transparent; color: rgba(255,255,255,0.85); border: none; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .board-switch-mini button.active { background: var(--gold-grad); color: #1b1605; }
+    .sun-moon-pill { display: inline-flex; align-items: center; gap: 2px; cursor: pointer; background: rgba(255,255,255,0.18); border: 1.5px solid var(--gold-1); border-radius: 999px; padding: 3px; backdrop-filter: blur(8px); }
+    .sm-dot { width: 26px; height: 22px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+    [data-theme="light"] .sm-sun { background: #fff; }
+    [data-theme="dark"] .sm-moon { background: #000; }
+
+    .hero-crest { width: 128px; height: 128px; object-fit: contain; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.45)); z-index: 2; margin-bottom: 6px; }
+    .hero-school { font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 800; letter-spacing: 0.7px; text-align: center; margin: 0 0 8px; z-index: 2; }
+    .gold-pill { background: var(--gold-grad); color: #1f1907; font-weight: 800; font-size: 12.5px; letter-spacing: 1.4px; padding: 6px 22px; border-radius: 999px; z-index: 2; margin-bottom: 7px; }
+    .motto { font-size: 11px; font-weight: 700; letter-spacing: 3.2px; color: var(--gold-1); display: flex; align-items: center; gap: 10px; margin-bottom: 18px; z-index: 2; }
+    .motto::before, .motto::after { content: ""; width: 26px; height: 1.5px; background: var(--gold-1); opacity: .85; }
+
+    .glass-login {
+      width: 100%; max-width: 390px; background: var(--glass-card); border: 1.2px solid var(--glass-border);
+      border-radius: 22px; padding: 20px 20px 22px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.4); z-index: 2; text-align: center;
+    }
+    .cap-badge { width: 56px; height: 56px; border-radius: 50%; margin: -4px auto 10px; background: rgba(255,255,255,0.14); border: 2px solid var(--gold-1); display: flex; align-items: center; justify-content: center; }
+    .glass-login h2 { margin: 0 0 14px; font-size: 18px; font-weight: 700; }
+    .pill-input {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 12px; padding: 0 14px; height: 48px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255,255,255,0.42);
+      background: rgba(255,255,255,0.09);
+      transition: border-color .2s, background .2s, box-shadow .2s;
+    }
+    .pill-input:focus-within {
+      border-color: var(--gold-1);
+      background: rgba(255,255,255,0.14);
+      box-shadow: 0 0 0 3px rgba(247,215,116,0.18);
+    }
+    .pill-input input[type=email], .pill-input input[type=password], .pill-input input[type=text] {
+      flex: 1; min-width: 0; width: 100%; height: 100%;
+      padding: 0 !important; margin: 0 !important;
+      border: none !important; border-radius: 0 !important;
+      background: transparent !important;
+      color: #fff !important; font-size: 14.5px !important; outline: none !important;
+      box-shadow: none !important;
+    }
+    .pill-input input::placeholder { color: rgba(255,255,255,0.68); }
+    .pill-input .eye-btn {
+      flex-shrink: 0; background: none; border: none;
+      color: rgba(255,255,255,0.82); cursor: pointer; font-size: 15px; padding: 4px;
+    }
+    .login-row { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; margin: 2px 4px 16px; }
+    .login-row label { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: #fff; cursor: pointer; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: 12.5px; }
+    .login-row input[type=checkbox] {
+      appearance: none; -webkit-appearance: none; width: 15px; height: 15px; flex-shrink: 0;
+      border: 1.8px solid rgba(255,255,255,0.7); border-radius: 4px; background: transparent; margin: 0; position: relative; cursor: pointer;
+    }
+    .login-row input[type=checkbox]:checked { background: #64748b; border-color: #cbd5e1; }
+    [data-theme="dark"] .login-row input[type=checkbox]:checked { background: #000; border-color: #9ca3af; }
+    .login-row input[type=checkbox]:checked::after { content: "✓"; color: #fff; font-size: 10px; font-weight: 900; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%); }
+    .forgot-link { color: var(--gold-1); font-weight: 700; cursor: pointer; background: none; border: none; font-size: 12.5px; padding: 0; }
+    .gold-cta { width: 100%; padding: 13px; border: none; border-radius: 999px; background: var(--gold-grad); color: #1b1605; font-size: 15px; font-weight: 800; letter-spacing: 1px; cursor: pointer; }
+    .gold-cta:hover { filter: brightness(1.04); }
+    .hero-note { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.75); line-height: 1.4; }
+
+    /* LOGO / BADGES */
+    .logo-top { width: 38px; height: 38px; object-fit: contain; background: transparent; flex-shrink: 0; }
+    .admin-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--gold-grad); color: #1b1605; font-size: 9.5px; font-weight: 800; letter-spacing: .8px; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; vertical-align: middle; }
+    .admin-badge.soft { background: rgba(247,215,116,0.18); color: var(--gold-1); border: 1px solid rgba(247,215,116,0.5); }
     .board-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 800; color: #fff; letter-spacing: .4px; }
     .board-tag.CISCE { background: #1e3a8a; }
-    .board-tag.CBSE { background: #556b2f; }
+    .board-tag.CBSE { background: #4d6b24; }
 
     /* HEADER */
-    header { background: var(--primary-grad); color: #fff; padding: 11px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 10px rgba(0,0,0,0.16); }
-    .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .hdr-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .hdr-sub { font-size: 11px; opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+    header { background: var(--hdr-grad); color: #fff; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; position: sticky; top: 0; z-index: 40; border-bottom: 2px solid var(--gold-2); }
+    .hdr-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .hdr-title { font-family: Georgia, serif; font-size: 14.5px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hdr-sub { font-size: 11px; opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px; }
     .hdr-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .icon-btn { background: rgba(255,255,255,.18); color: #fff; border: 1px solid rgba(255,255,255,.28); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .icon-btn:hover { background: rgba(255,255,255,.28); }
-
-    /* CENTERED AUTH / WELCOME */
-    .center-screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; }
-    .top-toggle { width: 100%; max-width: 460px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .theme-pill { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-    .hero-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 28px 24px; width: 100%; max-width: 460px; box-shadow: var(--shadow); text-align: center; }
-    .hero-card h1 { margin: 8px 0 4px; font-size: 22px; font-weight: 800; }
-    .hero-card .subtitle { color: var(--muted); font-size: 13px; margin: 0 0 18px; line-height: 1.5; }
-    .form-group { text-align: left; margin-bottom: 12px; }
-    .exclusive-note { background: var(--chip-bg); border: 1px solid var(--chip-border); color: var(--text); border-radius: 10px; padding: 9px 11px; font-size: 12px; margin-bottom: 14px; text-align: left; line-height: 1.4; }
+    .icon-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+    .icon-btn:hover { background: rgba(255,255,255,0.24); }
 
     /* FORMS & BUTTONS */
-    label { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .3px; }
+    label { display: block; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .4px; }
     select, input[type=text], input[type=email], input[type=password], input[type=number], input[type=date], textarea {
-      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 13.5px; background: var(--surface-alt); color: var(--text);
+      width: 100%; padding: 9px 11px; border: 1.2px solid var(--border); border-radius: 10px; font-size: 13.5px; background: var(--surface-alt); color: var(--text);
     }
     textarea { resize: vertical; min-height: 68px; }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-    .btn.sm { padding: 5px 9px; font-size: 11.5px; border-radius: 6px; }
+    .btn { background: var(--hdr-grad); color: #fff; border: none; padding: 9px 15px; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 12.5px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn.gold { background: var(--gold-grad); color: #1b1605; }
+    .btn.sm { padding: 6px 11px; font-size: 11.5px; border-radius: 999px; }
     .btn.full { width: 100%; padding: 12px; font-size: 14px; }
-    .btn.green { background: var(--accent); }
-    .btn.amber { background: var(--amber); }
-    .btn.red { background: var(--danger); }
+    .btn.green { background: var(--gold-grad); color: #1b1605; }
+    .btn.amber { background: var(--amber); color: #fff; }
+    .btn.red { background: var(--danger); color: #fff; }
     .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn.cisce { background: #1e3a8a; }
-    .btn.cbse { background: #556b2f; }
+    .btn.cisce { background: #1e3a8a; color: #fff; }
+    .btn.cbse { background: #4d6b24; color: #fff; }
     .btn:hover { opacity: .92; }
     .btn:disabled { opacity: .5; cursor: not-allowed; }
 
     /* NAV */
-    nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; padding: 0 8px; gap: 2px; }
-    nav button { background: none; border: none; padding: 12px 13px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; font-size: 12.5px; }
-    nav button.active { color: var(--primary); border-bottom-color: var(--primary); }
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; padding: 0 6px; }
+    nav button { background: none; border: none; padding: 12px 12px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; font-size: 12.5px; }
+    nav button.active { color: var(--primary); border-bottom-color: var(--gold-2); }
 
     /* LAYOUT & CARDS */
-    .wrap { max-width: 1220px; margin: 14px auto; padding: 0 12px 48px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .wrap { max-width: 1140px; margin: 14px auto; padding: 0 12px 44px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-bottom: 14px; }
     .row-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .kpi-card { background: var(--surface); border: 2px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer; transition: transform .12s, border-color .15s; }
-    .kpi-card:hover { transform: translateY(-1px); border-color: var(--primary); }
-    .kpi-card.active-cisce { border-color: #1e3a8a; box-shadow: 0 0 0 2px rgba(30,58,138,0.18); }
-    .kpi-card.active-cbse { border-color: #556b2f; box-shadow: 0 0 0 2px rgba(85,107,47,0.22); }
+    .kpi-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: 14px; cursor: pointer; transition: transform .12s, border-color .15s; }
+    .kpi-card:hover { transform: translateY(-1px); border-color: var(--gold-2); }
+    .kpi-card.active-cisce { border-color: #1d4ed8; box-shadow: 0 0 0 2px rgba(29,78,216,0.22); }
+    .kpi-card.active-cbse { border-color: #658630; box-shadow: 0 0 0 2px rgba(101,134,48,0.25); }
     .kpi-label { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
     .kpi-val { font-size: 26px; font-weight: 800; margin: 4px 0 2px; line-height: 1.1; }
     .kpi-sub { font-size: 11.5px; color: var(--muted); }
 
-    /* PROGRESS BAR */
-    .pbar { background: var(--border); border-radius: 999px; height: 11px; overflow: hidden; margin: 6px 0; }
-    .pbar.lg { height: 14px; }
-    .pfill { background: var(--accent); height: 100%; transition: width .35s ease; }
-    .pfill.cisce { background: #1e3a8a; }
-    .pfill.cbse { background: #556b2f; }
+    /* PROGRESS BAR (MATCHES TEACHER GOLD BAR) */
+    .pbar { background: var(--border); border-radius: 999px; height: 12px; overflow: hidden; margin: 6px 0; }
+    .pbar.lg { height: 13px; }
+    .pfill { background: var(--gold-grad); height: 100%; transition: width .35s ease; }
+    .pfill.cisce { background: #1d4ed8; }
+    .pfill.cbse { background: #658630; }
     .pfill.warn { background: #d97706; }
     .pfill.overdue { background: var(--danger); }
 
     /* CLASS CARDS GRID (CISCE / CBSE DRILLDOWN) */
-    .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 10px; margin-top: 12px; }
-    .class-card { background: var(--surface-alt); border: 1.5px solid var(--border); border-radius: 11px; padding: 12px; cursor: pointer; transition: all .15s; text-align: left; }
-    .class-card:hover { border-color: var(--primary); transform: translateY(-1px); box-shadow: var(--shadow); }
-    .class-card.complete { border-left: 5px solid var(--ok); }
-    .class-card.overdue { border-left: 5px solid var(--danger); }
-    .class-card.pending { border-left: 5px solid var(--amber); }
+    .class-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px; margin-top: 12px; }
+    .class-card { background: var(--surface-alt); border: 1.2px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; transition: all .15s; text-align: left; }
+    .class-card:hover { border-color: var(--gold-2); transform: translateY(-1px); }
+    .class-card.complete { border-left: 4px solid var(--ok); }
+    .class-card.overdue { border-left: 4px solid var(--danger); }
+    .class-card.pending { border-left: 4px solid var(--gold-2); }
     .class-card-title { font-weight: 800; font-size: 13.5px; margin: 4px 0 2px; color: var(--text); }
     .class-card-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; }
 
     /* SUBJECT STATUS CARDS */
-    .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; }
-    .sub-card { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 11px; display: flex; flex-direction: column; gap: 5px; }
+    .sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px; margin-top: 10px; }
+    .sub-card { background: var(--surface-alt); border: 1.2px solid var(--border); border-radius: 12px; padding: 11px; display: flex; flex-direction: column; gap: 5px; }
     .sub-card.SUBMITTED { border-left: 4px solid var(--ok); }
-    .sub-card.PENDING { border-left: 4px solid var(--amber); }
+    .sub-card.PENDING { border-left: 4px solid var(--gold-2); }
     .sub-card.OVERDUE { border-left: 4px solid var(--danger); }
 
     /* PILLS & CHIPS */
@@ -162,87 +258,123 @@
     .pill.pend { background: var(--pend-bg); color: var(--amber); }
     .pill.over { background: var(--over-bg); color: var(--danger); }
     .pill.info { background: var(--chip-bg); color: var(--primary); border: 1px solid var(--chip-border); }
-    .seg-bar { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 3px; flex-wrap: wrap; }
-    .seg-bar button { background: transparent; border: none; padding: 6px 12px; border-radius: 7px; font-weight: 700; font-size: 12px; color: var(--muted); cursor: pointer; }
-    .seg-bar button.active { background: var(--primary); color: #fff; }
-    .seg-bar button.active.cisce { background: #1e3a8a; }
-    .seg-bar button.active.cbse { background: #556b2f; }
+    .seg-bar { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; flex-wrap: wrap; }
+    .seg-bar button { background: transparent; border: none; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px; color: var(--muted); cursor: pointer; }
+    .seg-bar button.active { background: var(--hdr-grad); color: #fff; }
+    .seg-bar button.active.cisce { background: #1e3a8a; color: #fff; }
+    .seg-bar button.active.cbse { background: #4d6b24; color: #fff; }
 
     /* TABLES */
     .scroll { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
     th, td { border: 1px solid var(--border); padding: 6px 6px; text-align: center; }
-    th { background: #0f172a; color: #fff; position: sticky; top: 0; font-size: 11px; z-index: 2; }
+    th { background: #1e293b; color: #fff; position: sticky; top: 0; font-size: 11px; z-index: 2; }
+    [data-theme="dark"] th { background: #000000; color: var(--gold-1); }
+    [data-board="CBSE"] th { background: #2d4416; }
+    [data-theme="dark"][data-board="CBSE"] th { background: #000000; color: #a3c95c; }
     td.left, th.left { text-align: left; }
     td.missing { background: var(--over-bg); color: var(--danger); font-weight: 700; }
 
     /* MODAL */
-    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.62); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 14px; }
-    .modal { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 14px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal { background: var(--surface); color: var(--text); border: 1.5px solid var(--gold-2); border-radius: 16px; width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
     .modal.wide { max-width: 780px; }
     .modal h3 { margin: 0 0 12px; }
 
-    /* BANNER */
-    .warn-banner { background: var(--pend-bg); border: 1px solid var(--amber); color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px; line-height: 1.45; }
-    .toast { position: fixed; bottom: 18px; right: 18px; background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 8px; font-size: 12.5px; display: none; z-index: 999; max-width: 340px; box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+    /* BANNER & TOAST */
+    .warn-banner { background: var(--pend-bg); border: 1px solid var(--gold-2); color: var(--text); border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px; line-height: 1.45; }
+    .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; border: 1px solid var(--gold-2); padding: 10px 18px; border-radius: 999px; font-size: 12.5px; font-weight: 600; display: none; z-index: 9999; max-width: 90vw; text-align: center; }
 
     /* GIF GALLERY */
     .gif-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 10px; }
-    .gif-card { border: 2px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; background: var(--surface-alt); cursor: pointer; }
-    .gif-card.selected { border-color: var(--primary); background: var(--chip-bg); }
+    .gif-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; background: var(--surface-alt); cursor: pointer; }
+    .gif-card.selected { border-color: var(--gold-2); background: var(--chip-bg); }
     .gif-card img { width: 108px; height: 108px; object-fit: contain; display: block; margin: 0 auto 8px; border-radius: 10px; }
 
+    /* CUSTOM CHECKBOXES: GREY IN LIGHT MODE, BLACK IN DARK MODE */
     .chk-inline { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--text); cursor: pointer; text-transform: none; }
-    .chk-inline input { width: auto; margin: 0; }
+    .chk-inline input[type=checkbox] {
+      appearance: none; -webkit-appearance: none; width: 16px; height: 16px; flex-shrink: 0;
+      border: 2px solid #9ca3af; border-radius: 4px; background: var(--surface); margin: 0; position: relative; cursor: pointer;
+    }
+    .chk-inline input[type=checkbox]:checked { background: #64748b; border-color: #64748b; }
+    [data-theme="dark"] .chk-inline input[type=checkbox]:checked { background: #000; border-color: #9ca3af; }
+    .chk-inline input[type=checkbox]:checked::after { content: "✓"; color: #fff; font-size: 11px; font-weight: 900; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -55%); }
   </style>
 </head>
 <body>
 
-  <!-- SCREEN 1: ADMIN WELCOME -->
-  <div id="screen-welcome" class="center-screen">
-    <div class="top-toggle">
-      <span class="admin-badge">🛡️ ADMIN EDITION</span>
-      <button class="theme-pill" onclick="toggleTheme()" id="welcomeThemeBtn">🌙 Dark Mode</button>
+  <!-- UNIFIED HERO WELCOME + ADMIN LOGIN (SAME AS REPORT CARD APK) -->
+  <div id="screen-login" class="hero-screen">
+    <svg class="ribbon-tl" viewBox="0 0 180 180" fill="none">
+      <defs><linearGradient id="gtl" x1="0" y1="0" x2="180" y2="180"><stop offset="0%" stop-color="#f8e08e"/><stop offset="60%" stop-color="#d49d2a"/><stop offset="100%" stop-color="rgba(212,157,42,0)"/></linearGradient></defs>
+      <path d="M0 0 H100 Q45 40 0 120 Z" fill="url(#gtl)" opacity="0.9"/>
+    </svg>
+    <svg class="ribbon-br" viewBox="0 0 180 180" fill="none">
+      <defs><linearGradient id="gbr" x1="180" y1="180" x2="0" y2="0"><stop offset="0%" stop-color="#f8e08e"/><stop offset="60%" stop-color="#d49d2a"/><stop offset="100%" stop-color="rgba(212,157,42,0)"/></linearGradient></defs>
+      <path d="M180 180 H60 Q130 135 180 55 Z" fill="url(#gbr)" opacity="0.9"/>
+    </svg>
+
+    <div class="hero-top-bar">
+      <div class="board-switch-mini">
+        <button id="loginBtnCISCE" class="active" onclick="setLoginBoard('CISCE')">CISCE</button>
+        <button id="loginBtnCBSE" onclick="setLoginBoard('CBSE')">CBSE</button>
+      </div>
+      <div class="sun-moon-pill" onclick="toggleTheme()">
+        <span class="sm-dot sm-sun">☀️</span>
+        <span class="sm-dot sm-moon">🌙</span>
+      </div>
     </div>
-    <div class="hero-card">
-      <img class="logo-big js-crest-big" src="assets/SVA_Logo_Animated_HD.gif" alt="ST. VINCENT'S ACADEMY Crest" />
-      <div style="margin-bottom:6px"><span class="admin-badge">PRINCIPAL / AUTHORIZED ADMIN</span></div>
-      <h1 id="welcomeSchoolName">ST. VINCENT'S ACADEMY</h1>
-      <p class="subtitle">
-        <b>ADMIN Monitoring &amp; Control Portal</b><br/>
-        CISCE (19 Classes) &amp; CBSE (10 Classes) • 770+ Students<br/>
-        Session <span class="js-session">2026-27</span>
-      </p>
-      <button class="btn full" onclick="goScreen('login')">Open ADMIN Login &rarr;</button>
+
+    <img class="hero-crest js-crest-big" src="assets/SVA_Logo_Transparent.gif" alt="St. Vincent's Academy Crest" />
+    <h1 class="hero-school" id="welcomeSchoolName">ST. VINCENT’S ACADEMY</h1>
+    <div class="gold-pill">ADMIN PORTAL</div>
+    <div class="motto">DREAM TO ACHIEVE</div>
+
+    <div class="glass-login">
+      <div class="cap-badge">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <h2>Admin Login</h2>
+      <div class="pill-input">
+        <input type="email" id="loginEmail" placeholder="Admin Email ID" autocomplete="email" />
+      </div>
+      <div class="pill-input">
+        <input type="password" id="loginPin" placeholder="4-Digit PIN" onkeydown="if(event.key==='Enter') doAdminLogin()" />
+        <button class="eye-btn" type="button" onclick="togglePinVis()" aria-label="Show or hide PIN">👁</button>
+      </div>
+      <div class="login-row">
+        <label><input type="checkbox" id="rememberMe" checked /> Remember Me</label>
+        <button class="forgot-link" type="button" onclick="openForgotModal()">Forgot PIN?</button>
+      </div>
+      <button class="gold-cta" onclick="doAdminLogin()">&#10140; LOGIN</button>
+      <div class="hero-note">Authorized Principal / Admin only &bull; CISCE &amp; CBSE &bull; Session <span class="js-session">2026-27</span></div>
     </div>
   </div>
 
-  <!-- SCREEN 2: ADMIN LOGIN -->
-  <div id="screen-login" class="center-screen hidden">
-    <div class="top-toggle">
-      <span class="admin-badge">🛡️ ADMIN LOGIN</span>
-      <button class="theme-pill" onclick="toggleTheme()">🌓 Theme</button>
-    </div>
-    <div class="hero-card">
-      <img class="logo-big js-crest-big" src="assets/SVA_Logo_Animated.gif" alt="SVA Crest" />
-      <h1>ADMIN Login</h1>
-      <p class="subtitle">ST. VINCENT'S ACADEMY — <b>ADMIN Portal</b></p>
-      <div class="exclusive-note">
-        <b>Exclusive ADMIN App:</b> Only authorized administrators receive this app. Sign in with your ADMIN email &amp; 4+ digit PIN (first-time admins are registered automatically with full ADMIN access).
-      </div>
+  <!-- FORGOT PIN EMAIL OTP MODAL -->
+  <div id="forgotModal" class="modal-bg hidden" onclick="if(event.target===this) closeForgotModal()">
+    <div class="modal" style="max-width:390px">
+      <h3>Reset PIN via Email OTP</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px">Enter your registered admin email to receive a 6-digit OTP.</p>
       <div class="form-group">
-        <label>ADMIN Email Address</label>
-        <input type="email" id="loginEmail" placeholder="principal@school.edu" />
+        <label>Email Address</label>
+        <input type="email" id="otpEmail" placeholder="principal@school.edu" style="margin-bottom:10px" />
       </div>
-      <div class="form-group">
-        <label>ADMIN PIN / Password (4+ chars)</label>
-        <input type="password" id="loginPin" placeholder="Enter ADMIN PIN" onkeydown="if(event.key==='Enter') doAdminLogin()" />
+      <button class="btn gold full" style="margin-bottom:12px" onclick="requestOtp()">Send 6-Digit OTP</button>
+
+      <div id="otpStep2" class="hidden" style="border-top:1px solid var(--border);padding-top:12px">
+        <div class="form-group">
+          <label>6-Digit OTP</label>
+          <input type="text" id="otpCode" placeholder="Enter OTP from email" style="margin-bottom:8px" />
+        </div>
+        <div class="form-group">
+          <label>New PIN (4+ digits)</label>
+          <input type="password" id="otpNewPin" placeholder="Enter new PIN" style="margin-bottom:12px" />
+        </div>
+        <button class="btn full" onclick="submitOtpReset()">Reset PIN</button>
       </div>
-      <label class="chk-inline" style="width:100%;margin-bottom:14px">
-        <input type="checkbox" id="rememberMe" checked /> Remember Me (Stay logged in to ADMIN Portal)
-      </label>
-      <button class="btn full" onclick="doAdminLogin()">Sign In as ADMIN &rarr;</button>
-      <button class="btn ghost full" style="margin-top:8px" onclick="goScreen('welcome')">&larr; Back</button>
+      <button class="btn ghost full" style="margin-top:8px" onclick="closeForgotModal()">Close</button>
     </div>
   </div>
 
@@ -581,7 +713,7 @@
           <h3 style="margin-top:0">SVA Animated Crest GIF Assets</h3>
           <p style="font-size:12px;color:var(--muted);margin:0 0 8px">All animated GIF assets from the Teacher App are bundled right here. Tap any crest to use it on the Welcome &amp; Login screens (the transparent GIF stays in the compact header for perfect dark/light mode blending).</p>
           <div class="gif-grid" id="gifGallery">
-            <div class="gif-card" data-src="assets/SVA_Logo_Transparent.gif" onclick="pickCrest('assets/SVA_Logo_Transparent.gif')">
+            <div class="gif-card selected" data-src="assets/SVA_Logo_Transparent.gif" onclick="pickCrest('assets/SVA_Logo_Transparent.gif')">
               <img src="assets/SVA_Logo_Transparent.gif" alt="Transparent Animated Crest" />
               <div style="font-weight:700;font-size:12px">Transparent Animated</div>
               <div style="font-size:11px;color:var(--muted)">SVA_Logo_Transparent.gif</div>
@@ -591,7 +723,7 @@
               <div style="font-weight:700;font-size:12px">Standard Animated</div>
               <div style="font-size:11px;color:var(--muted)">SVA_Logo_Animated.gif</div>
             </div>
-            <div class="gif-card selected" data-src="assets/SVA_Logo_Animated_HD.gif" onclick="pickCrest('assets/SVA_Logo_Animated_HD.gif')">
+            <div class="gif-card" data-src="assets/SVA_Logo_Animated_HD.gif" onclick="pickCrest('assets/SVA_Logo_Animated_HD.gif')">
               <img src="assets/SVA_Logo_Animated_HD.gif" alt="HD Animated Crest" />
               <div style="font-weight:700;font-size:12px">HD Animated Crest</div>
               <div style="font-size:11px;color:var(--muted)">SVA_Logo_Animated_HD.gif</div>
@@ -603,7 +735,7 @@
           <h3 style="margin-top:0">Quick Links</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <a class="btn sm cisce" style="text-decoration:none" href="https://docs.google.com/spreadsheets/d/1h98GTnKDxOd1n5aS1qH3QwH--KPz94aNQlo9mUNXuuo/edit" target="_blank">📊 School Index Google Sheet</a>
-            <a class="btn sm ghost" style="text-decoration:none" href="https://chimerical-douhua-903764.netlify.app" target="_blank">🌐 Teacher Upload Portal</a>
+            <a class="btn sm ghost" style="text-decoration:none" href="https://shyammishra-ai.github.io/sva-report-card/" target="_blank">🌐 Teacher Upload Portal</a>
             <a class="btn sm ghost" style="text-decoration:none" href="https://drive.google.com/drive/folders/1R4iCZiRGK4ZYqaDBD9EDuVu9TfTchViY" target="_blank">📁 Google Drive Root Folder</a>
           </div>
         </div>
@@ -727,14 +859,58 @@
     el._t = setTimeout(() => el.style.display = 'none', ms);
   }
 
+  function togglePinVis() {
+    const inp = document.getElementById('loginPin');
+    if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+  }
+  function openForgotModal() {
+    const em = document.getElementById('loginEmail').value.trim();
+    if (em) document.getElementById('otpEmail').value = em;
+    document.getElementById('otpStep2').classList.add('hidden');
+    document.getElementById('forgotModal').classList.remove('hidden');
+  }
+  function closeForgotModal() {
+    document.getElementById('forgotModal').classList.add('hidden');
+  }
+  function requestOtp() {
+    const em = document.getElementById('otpEmail').value.trim();
+    if (!em || !em.includes('@')) return toast('Enter a valid email address.');
+    toast('Sending 6-digit OTP...');
+    apiCall('sendPinResetOtp', em).then(res => {
+      if (res && res.error) return toast(res.error, 4500);
+      toast((res && res.message) || 'OTP sent to your email!', 4500);
+      document.getElementById('otpStep2').classList.remove('hidden');
+    }).catch(e => toast('OTP error: ' + e.message, 5000));
+  }
+  function submitOtpReset() {
+    const em = document.getElementById('otpEmail').value.trim();
+    const code = document.getElementById('otpCode').value.trim();
+    const np = document.getElementById('otpNewPin').value.trim();
+    if (!code || np.length < 4) return toast('Enter the OTP and a 4+ digit new PIN.');
+    toast('Resetting PIN...');
+    apiCall('resetPinWithOtp', em, code, np).then(res => {
+      if (res && res.error) return toast(res.error, 4500);
+      toast((res && res.message) || 'PIN reset! Please log in.', 4500);
+      document.getElementById('loginEmail').value = em;
+      document.getElementById('loginPin').value = '';
+      closeForgotModal();
+    }).catch(e => toast('Reset error: ' + e.message, 5000));
+  }
+  function setLoginBoard(b) {
+    SELECTED_BOARD = b;
+    applyBoardTheme(b);
+    const cBtn = document.getElementById('loginBtnCISCE');
+    const bBtn = document.getElementById('loginBtnCBSE');
+    if (cBtn) cBtn.classList.toggle('active', b === 'CISCE');
+    if (bBtn) bBtn.classList.toggle('active', b === 'CBSE');
+  }
+
   function applyTheme(t) {
     document.documentElement.setAttribute('data-theme', t);
     localStorage.setItem('sva_admin_theme', t);
-    const btn = document.getElementById('welcomeThemeBtn');
-    if (btn) btn.textContent = t === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
   }
   function toggleTheme() {
-    applyTheme((document.documentElement.getAttribute('data-theme') || 'light') === 'dark' ? 'light' : 'dark');
+    applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark');
   }
 
   function applyBoardTheme(b) {
@@ -770,7 +946,8 @@
   function escAttr(s) { return escHtml(s); }
 
   function goScreen(name) {
-    ['welcome','login','portal'].forEach(s => document.getElementById('screen-' + s).classList.toggle('hidden', s !== name));
+    if (name === 'welcome') name = 'login';
+    ['login','portal'].forEach(s => document.getElementById('screen-' + s).classList.toggle('hidden', s !== name));
     document.getElementById('appHeader').classList.toggle('hidden', name !== 'portal');
     saveNav({ screen: name });
     if (name === 'portal') {
@@ -848,8 +1025,8 @@
   }
 
   function init() {
-    applyTheme(localStorage.getItem('sva_admin_theme') || 'light');
-    const savedCrest = localStorage.getItem('sva_admin_crest') || 'assets/SVA_Logo_Animated_HD.gif';
+    applyTheme(localStorage.getItem('sva_admin_theme') || 'dark');
+    const savedCrest = localStorage.getItem('sva_admin_crest') || 'assets/SVA_Logo_Transparent.gif';
     pickCrest(savedCrest);
     try { EXPORT_HISTORY = JSON.parse(localStorage.getItem('sva_admin_exports') || '[]'); } catch (e) {}
     renderExportHistory();
@@ -870,7 +1047,8 @@
       DETAIL_CLASS_ID = nav.detailClassId || '';
       setTermUI(SELECTED_TERM);
       applyBoardTheme(SELECTED_BOARD);
-      ['welcome','login','portal'].forEach(s => document.getElementById('screen-' + s).classList.toggle('hidden', s !== 'portal'));
+      setLoginBoard(SELECTED_BOARD);
+      ['login','portal'].forEach(s => document.getElementById('screen-' + s).classList.toggle('hidden', s !== 'portal'));
       document.getElementById('appHeader').classList.remove('hidden');
       updateHeaderSub();
       TAB_HISTORY = [{ tab: 'dashboard', detailClassId: '' }];
@@ -939,7 +1117,7 @@
     localStorage.removeItem('sva_admin_pin');
     localStorage.removeItem('sva_admin_nav');
     document.getElementById('loginPin').value = '';
-    goScreen('welcome');
+    goScreen('login');
   }
 
   function refreshAll() {
