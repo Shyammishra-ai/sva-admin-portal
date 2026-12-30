@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "5.0",
-  "apkUrl": "https://github.com/Shyammishra-ai/sva-admin-portal/releases/download/v5.0/ver_5_sva_admin.apk",
-  "releaseNotes": "GitHub Pages live + automatic in-app Update Now installer."
+    "apkUrl":  "https://github.com/Shyammishra-ai/sva-admin-portal/releases/download/v6.0/ver_6_sva_admin.apk",
+    "versionCode":  6,
+    "versionName":  "6.0",
+    "releaseNotes":  "Same theme \u0026 layout as Report Card APK + instant live updates (LOAD_NO_CACHE) + Forgot PIN OTP."
 }
